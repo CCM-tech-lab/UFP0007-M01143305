@@ -25,3 +25,12 @@ class Equipment:
         else:
             status = "Borrowed by " + self.__borrower
         return self.__id + " - " + self.__name + " - " + str(self.days_given()) + " days - " + status
+
+class Laptop(Equipment):
+    def days_allowed(self):
+        return 3
+
+
+class ArduinoKit(Equipment):
+    def days_allowed(self):
+        return 14
