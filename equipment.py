@@ -28,9 +28,9 @@ class Equipment:
 
 class Laptop(Equipment):
     def days_allowed(self):
-        return 3
+        return 5
 
 
 class ArduinoKit(Equipment):
     def days_allowed(self):
-        return 14
+        return 10
