@@ -23,3 +23,8 @@ Test 4: Lending with an empty name (Boundary)
 - Expected: Returns False, item still shows Free
 - Actual: Test 4: False | L2 - HP laptop - 7 days - Free
 - Result: Correct
+
+Test 1 Retry:
+- Fix: renamed days_given to days_allowed in the parent class
+- Re-run actual: L1 - Dell laptop - 5 days - Free
+- Re-run result: Pass

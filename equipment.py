@@ -16,7 +16,7 @@ class Equipment:
     def returned(self):
         self.__borrower = ""
 
-    def days_given(self):
+    def days_allowed(self):
         return 7
 
     def show_info(self):
@@ -24,7 +24,7 @@ class Equipment:
             status = "Free"
         else:
             status = "Borrowed by " + self.__borrower
-        return self.__id + " - " + self.__name + " - " + str(self.days_given()) + " days - " + status
+        return self.__id + " - " + self.__name + " - " + str(self.days_allowed()) + " days - " + status
 
 class Laptop(Equipment):
     def days_allowed(self):
