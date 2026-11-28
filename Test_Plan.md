@@ -40,3 +40,20 @@ Test 6: Choosing exit stops the program (Normal)
 - Expected: Shows the thank-you message and the program stops
 - Actual: Returned "Thank you for visiting" then stops
 - Result: Pass
+
+Test 7: Show items lists the stored equipment (Normal)
+- Input: run mainmenu.py, type s
+- Expected:
+L1 - MSI laptop - 5 days - Free
+K1 - Starter kit - 10 days - Free
+the menu again
+- Actual: Menu appeared again, showed nothing else.
+- Result: Fail
+
+Test 7 Retry:
+- Fix: changed "print('Show items here')" to "show_items(items)" so it shows items in dictionary.
+- Re-run actual: ** Items **
+L1 - MSI laptop - 5 days - Free
+K1 - Starter kit - 10 days - Free
+menu again
+- Re-run result: Pass

@@ -1,4 +1,16 @@
+from equipment import Laptop, ArduinoKit
+
+def show_items(items):
+    if len(items) == 0:
+        print('No items yet.')
+    for item in items.values():
+        print(item.show_info())
+        
 def run_menu():
+    items = {
+        "L1": Laptop("L1", "MSI laptop"),
+        "K1": ArduinoKit("K1", "Starter kit"),
+        }
     menu_options = ('a', 's', 'x')
 
     while True:
@@ -18,7 +30,7 @@ def run_menu():
         elif user_input == 's':
             print()
             print('** Items **')
-            print('Show items here')
+            show_items(items)
 
         elif user_input == 'a':
             print()
