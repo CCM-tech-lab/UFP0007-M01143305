@@ -15,3 +15,4 @@ TBD
 
 ## Files
 - equipment.py: the classes (Equipment, Laptop, ArduinoKit)
+- mainmenu.py: the menu
