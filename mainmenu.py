@@ -5,6 +5,19 @@ def show_items(items):
         print('No items yet.')
     for item in items.values():
         print(item.show_info())
+
+def add_item(items):
+    equipment_type = input('Type (l = laptop, k = Arduino kit): ')
+    equipment_id = input('Equipment ID: ')
+    equipment_name = input('Equipment Name: ')
+
+    if equipment_type == 'l':
+        items[equipment_id] = Laptop(equipment_id, equipment_name)
+    elif equipment_type == 'k':
+        items[equipment_id] = ArduinoKit(equipment_id, equipment_name)
+
+        print('Item added.')
+    
         
 def run_menu():
     items = {
@@ -35,7 +48,7 @@ def run_menu():
         elif user_input == 'a':
             print()
             print('** Add Item **')
-            print('Add item here')
+            add_item(items)
 
         elif user_input == 'x':
             print()

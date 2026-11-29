@@ -57,3 +57,16 @@ L1 - MSI laptop - 5 days - Free
 K1 - Starter kit - 10 days - Free
 menu again
 - Re-run result: Pass
+
+Test 8: Adding an item (Normal)
+- Input: a = add item, type l, ID l1, name laptop, then s = show item
+- Expected: The new laptop shows in the list
+- Actual: l1 - laptop - 5 days - Free 
+- Result: Pass
+
+Test 9: Adding an ID that already exists (Invalid)
+- Input: a = add item, type k, ID K1, name Arduino Kit
+- Expected: A message saying the ID is already used, and the original K1 stays in tact.
+- Actual: Item added. Replaces Original
+- Result: Fail
+- Reason: add_item does not check for an existing ID
