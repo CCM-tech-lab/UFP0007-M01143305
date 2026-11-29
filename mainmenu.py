@@ -8,25 +8,35 @@ def show_items(items):
 
 def add_item(items):
     equipment_type = input('Type (l = laptop, k = Arduino kit): ')
-    equipment_id = input('Equipment ID: ')
+    equipment_id = input('Equipment ID: ').upper()
     equipment_name = input('Equipment Name: ')
 
+    if equipment_type not in ('l', 'k'):
+        print('Type must be l or k.')
+        return False
+
+    if equipment_id == '' or equipment_name == '':
+        print('ID and Name Required!')
+        return False
+
     if equipment_id in items:
-        print('Equipment already in use')
-        return
+        print('Equipment already Registered')
+        return False
 
     if equipment_type == 'l':
         items[equipment_id] = Laptop(equipment_id, equipment_name)
+
     elif equipment_type == 'k':
         items[equipment_id] = ArduinoKit(equipment_id, equipment_name)
 
-        print('Item added.')
-    
-        
+    print('Item added.')
+    return True
+
+
 def run_menu():
     items = {
-        "L1": Laptop("L1", "MSI laptop"),
-        "K1": ArduinoKit("K1", "Starter kit"),
+        "L1": Laptop("L1", "laptop"),
+        "K1": ArduinoKit("K1", "kit"),
         }
     menu_options = ('a', 's', 'x')
 
