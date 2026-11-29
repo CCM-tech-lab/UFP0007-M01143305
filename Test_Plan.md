@@ -75,3 +75,16 @@ Test 9 Retry:
 - Fix: added an if check that refuses an ID if its already in the system.
 - Re-run actual: Equipment already in use.
 - Re-run result: Pass
+
+Test 10: Wrong type (Invalid)
+- Input: u, L5, Laptop
+- Expected: refuse as the input should be l or k and restart the process.
+- Actually: "Type must be l or k."
+- Result: Pass
+
+Test 11: Empty ID (Boundary)
+- Input: a, l, Enter, Enter 
+- Expected: ID and Name Required! appears.
+- Actually: "ID and Name Required!"
+- Result: Pass
+
