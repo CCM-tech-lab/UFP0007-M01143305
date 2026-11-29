@@ -70,3 +70,8 @@ Test 9: Adding an ID that already exists (Invalid)
 - Actual: Item added. Replaces Original
 - Result: Fail
 - Reason: add_item does not check for an existing ID
+
+Test 9 Retry:
+- Fix: added an if check that refuses an ID if its already in the system.
+- Re-run actual: Equipment already in use.
+- Re-run result: Pass

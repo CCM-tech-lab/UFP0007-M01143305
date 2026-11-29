@@ -11,6 +11,10 @@ def add_item(items):
     equipment_id = input('Equipment ID: ')
     equipment_name = input('Equipment Name: ')
 
+    if equipment_id in items:
+        print('Equipment already in use')
+        return
+
     if equipment_type == 'l':
         items[equipment_id] = Laptop(equipment_id, equipment_name)
     elif equipment_type == 'k':
