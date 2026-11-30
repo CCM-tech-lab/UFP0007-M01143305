@@ -32,19 +32,50 @@ def add_item(items):
     print('Item added.')
     return True
 
+def loan_item(items):
+    equipment_id = input('Equipment ID: ').upper()
+    borrower = input('Loan Applicant Name: ')
+
+    if equipment_id not in items:
+        print('Equipment not found.')
+        return False
+
+    if items[equipment_id].lend(borrower):
+        print('Equipment loaned.')
+        return True
+    else:
+        print('Cannot loan: Equipment already on loan or name missing.')
+        return False
+
+def return_item(items):
+    equipment_id = input('Equipment ID: ').upper()
+
+    if equipment_id not in items:
+        print('Equipment not found.')
+        return False
+
+    if items[equipment_id].get_borrower() == '':
+        print('That equipment is no longer on loan')
+        return False
+
+    items[equipment_id].returned()
+    print('Equipment returned.')
+    return True
 
 def run_menu():
     items = {
         "L1": Laptop("L1", "laptop"),
         "K1": ArduinoKit("K1", "kit"),
         }
-    menu_options = ('a', 's', 'x')
+    menu_options = ('a', 's', 'l', 'r', 'x')
 
     while True:
         print()
-        print('** MENU **')
+        print('MENU')
         print('a = add item')
         print('s = show items')
+        print('l = loan equipment')
+        print('r = return equipment')
         print('x = exit')
 
         print()
@@ -56,17 +87,27 @@ def run_menu():
 
         elif user_input == 's':
             print()
-            print('** Items **')
+            print('Items')
             show_items(items)
 
         elif user_input == 'a':
             print()
-            print('** Add Item **')
+            print('Add Item')
             add_item(items)
+
+        elif user_input == 'l':
+            print()
+            print('Loan Item')
+            loan_item(items)
+
+        elif user_input == 'r':
+            print()
+            print('Return Item')
+            return_item(items)
 
         elif user_input == 'x':
             print()
-            print('** Thank you for visiting **')
+            print('Thank you for visiting')
             break
 
 

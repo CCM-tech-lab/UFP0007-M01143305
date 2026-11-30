@@ -88,3 +88,20 @@ Test 11: Empty ID (Boundary)
 - Actually: "ID and Name Required!"
 - Result: Pass
 
+Test 12: Loaning a free item (Normal)
+- Input: l, ID L1, name Bob, then s
+- Expected: Equipment loaned out and shows "Borrowed by Bob"
+- Actually: L1 - laptop - 5 days - Borrowed by Bob
+- Result: Pass
+
+Test 13: Loaning an item already on loan (Invalid)
+- Input: l, ID L1, name Joe
+- Expected: Cannot loan: Equipment already on loan.
+- Actually: Cannot loan: Equipment already on loan or name missing.
+- Result: Pass
+
+Test 14: Returning a loaned item (Normal)
+- Input: r, ID L1, then s
+- Expected: Equipment returned and L1 shows Free
+- Actually: Equipment returned.
+- Result: Pass
