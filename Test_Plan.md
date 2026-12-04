@@ -117,3 +117,9 @@ Test 16: Updating an item's name (Normal)
 - Expected: Equipment updated. appears and L1 shows the new name
 - Actual: Equipment updated. appeared and the list showed L1 - MSI Laptop - 5 days - Free
 - Result: Pass
+
+Test 17: adding date of loan
+- Input: l, ID L1, Name Bob,s
+- Expected: Equipment loaned, when you check show items it shows the date of the loan next to the name.
+- Actual: "Equipment loaned." & "L1 - laptop - 5 days - Borrowed by Bobon2026-12-04"
+- Result: Pass
