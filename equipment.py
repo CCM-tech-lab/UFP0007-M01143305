@@ -26,6 +26,12 @@ class Equipment:
             status = "Borrowed by " + self.__borrower
         return self.__id + " - " + self.__name + " - " + str(self.days_allowed()) + " days - " + status
 
+    def set_name(self, new_name):
+        if new_name == '':
+            return False
+        self.__name = new_name
+        return True
+
 class Laptop(Equipment):
     def days_allowed(self):
         return 5

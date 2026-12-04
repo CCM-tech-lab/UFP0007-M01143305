@@ -105,3 +105,15 @@ Test 14: Returning a loaned item (Normal)
 - Expected: Equipment returned and L1 shows Free
 - Actually: Equipment returned.
 - Result: Pass
+
+Test 15: Finding an ID that does not exist (Invalid)
+- Input: f, ID Z9
+- Expected: Equipment not found should appear.
+- Actual: "Equipment not found"
+- Result: Pass
+
+Test 16: Updating an item's name (Normal)
+- Input: u, ID l1, new name MSI Laptop, then s
+- Expected: Equipment updated. appears and L1 shows the new name
+- Actual: Equipment updated. appeared and the list showed L1 - MSI Laptop - 5 days - Free
+- Result: Pass

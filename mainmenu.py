@@ -62,12 +62,38 @@ def return_item(items):
     print('Equipment returned.')
     return True
 
+def find_item(items):
+    equipment_id = input('Equipment ID: ').upper()
+
+    if equipment_id not in items:
+        print('Equipment not found.')
+        return False
+
+    print(items[equipment_id].show_info())
+    return True
+
+def update_item(items):
+    equipment_id = input('Equipment ID: ').upper()
+
+    if equipment_id not in items:
+        print('Equipment not found.')
+        return False
+
+    new_name = input('New name: ')
+
+    if items[equipment_id].set_name(new_name):
+        print('Equipment updated.')
+        return True
+    else:
+        print('Name cant be empty.')
+        return False
+
 def run_menu():
     items = {
         "L1": Laptop("L1", "laptop"),
         "K1": ArduinoKit("K1", "kit"),
         }
-    menu_options = ('a', 's', 'l', 'r', 'x')
+    menu_options = ('a', 's', 'l', 'r','f', 'u', 'x')
 
     while True:
         print()
@@ -76,6 +102,8 @@ def run_menu():
         print('s = show items')
         print('l = loan equipment')
         print('r = return equipment')
+        print('f = find equipment')
+        print('u = update equipment')
         print('x = exit')
 
         print()
@@ -105,10 +133,21 @@ def run_menu():
             print('Return Item')
             return_item(items)
 
+        elif user_input == 'f':
+            print()
+            print('Find Equipment')
+            find_item(items)
+
+        elif user_input == 'u':
+            print()
+            print('Update Equipment')
+            update_item(items)
+
         elif user_input == 'x':
             print()
             print('Thank you for visiting')
             break
+           
 
 
 run_menu()
